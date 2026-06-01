@@ -1,0 +1,10 @@
+venv/
+**/venv/
+
+# Arquivos ignorados
+*.csv
+*.xls
+*.xlsx
+*.ptt
+*.pptx
+*.pdf

@@ -1,0 +1,54 @@
+import pandas as pd
+import numpy as np
+
+df_planilha_moveis = pd.read_csv('planilha_moveis.csv')
+print(df_planilha_moveis)
+
+print("\nTotal arrecadado:")
+print(45 * '=')
+print(df_planilha_moveis['Vendidos'].sum())
+
+df_planilha_moveis['Valor'] = (
+    df_planilha_moveis['Vendidos'] * df_planilha_moveis['Preco'] 
+)
+print(df_planilha_moveis)
+
+array_custo_total = np.array(df_planilha_moveis['Valor'])
+# print(array_custo_total)
+
+media = np.mean(array_custo_total)
+mediana = np.median(array_custo_total)
+
+print('\nMedidas de Tendência Central')
+print(50*'-')
+print(f'Média: {media}')
+print(f'Mediana: {mediana}')
+
+q1 = np.quantile(array_custo_total, 0.25)
+q2 = np.quantile(array_custo_total, 0.50)
+q3 = np.quantile(array_custo_total, 0.75)
+
+print('\nMedidas de Posição (Quartil)')
+print(50*'-')
+print(f'Q1: {q1:.2f}')
+print(f'Q2: {q2:.2f}')
+print(f'Q3: {q3:.2f}')
+
+print('\nMenores')
+print(50*'-')
+df_menores = df_planilha_moveis[df_planilha_moveis['Valor'] < q1]
+print(df_planilha_moveis[df_planilha_moveis['Valor'] < q1])
+
+print('\nMaiores')
+print(50*'-')
+df_maiores = df_planilha_moveis[df_planilha_moveis['Valor'] > q1]
+print(df_planilha_moveis[df_planilha_moveis['Valor'] > q3])
+
+# print('Q1 (Menores valores): R$ {q1:.2f}')
+# print('Mediana (Valor central): R$ {mediana:2f} ')
+# print('Q1 (Menores valores): R$ {q3:.2f}')
+
+print('\nAnálises:')
+print(f'25% dos produtos possuem vendas até R$ {q1:.2f}')
+print(f'O valor central das vendas é: R$ {mediana:.2f}')
+print(f'75% dos produtos estão acima de R$ {q3:.2f} ')
